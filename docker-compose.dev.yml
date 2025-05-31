@@ -1,0 +1,66 @@
+services:
+  backend:
+    build: 
+      context: ./services/backend
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - SERVICE_MODE=development
+      - DATABASE_URL=postgresql://aquasage:aquasage@db:5432/aquasage
+    volumes:
+      - ./services/backend:/app
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - aquasage-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  frontend:
+    build:
+      context: ./services/frontend
+      dockerfile: Dockerfile
+      target: development
+    ports:
+      - "3001:3000"
+    volumes:
+      - ./services/frontend:/app
+      - /app/node_modules
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:8000
+    networks:
+      - aquasage-network
+    depends_on:
+      backend:
+        condition: service_healthy
+
+  db:
+    image: postgres:15
+    environment:
+      - POSTGRES_USER=aquasage
+      - POSTGRES_PASSWORD=aquasage
+      - POSTGRES_DB=aquasage
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - aquasage-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aquasage"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+networks:
+  aquasage-network:
+    driver: bridge
+
+volumes:
+  postgres_data: 

@@ -1,0 +1,51 @@
+version: '3.8'
+
+services:
+  backend:
+    build: 
+      context: ./services/backend
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - SERVICE_MODE=production
+    depends_on:
+      - db
+    networks:
+      - aquasage-network
+
+  frontend:
+    build:
+      context: ./services/frontend
+      dockerfile: Dockerfile
+      target: production
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - NEXT_PUBLIC_API_URL=http://localhost:8000
+    depends_on:
+      - backend
+    networks:
+      - aquasage-network
+
+  db:
+    image: postgres:15
+    environment:
+      - POSTGRES_USER=aquasage
+      - POSTGRES_PASSWORD=aquasage
+      - POSTGRES_DB=aquasage
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - aquasage-network
+
+networks:
+  aquasage-network:
+    driver: bridge
+
+volumes:
+  postgres_data: 
