@@ -1,13 +1,10 @@
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
+import { RootLayoutClient } from '@/components/RootLayoutClient';
 import './globals.css';
-import Layout from '@/components/Layout';
-
-const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
   title: 'AI Aquaponics Assistant',
-  description: 'Smart monitoring and management for your aquaponics system',
+  description: 'Your intelligent assistant for aquaponics systems',
 };
 
 export default function RootLayout({
@@ -15,11 +12,5 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return (
-    <html lang="en">
-      <body className={inter.className}>
-        <Layout>{children}</Layout>
-      </body>
-    </html>
-  );
+  return <RootLayoutClient>{children}</RootLayoutClient>;
 } 

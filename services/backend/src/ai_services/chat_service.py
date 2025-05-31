@@ -19,7 +19,10 @@ class ChatAIService(BaseAIService):
             temperature=config.temperature,
             openai_api_key=config.api_key
         )
-        self.memory = ConversationBufferMemory()
+        self.memory = ConversationBufferMemory(
+            max_token_limit=config.max_tokens,
+            return_messages=True
+        )
         self.conversation = ConversationChain(
             llm=self.llm,
             memory=self.memory,
@@ -38,7 +41,7 @@ class ChatAIService(BaseAIService):
                 Previous conversation: {history}
                 Human: {input}
                 Assistant:""",
-                max_tokens=2000,
+                max_tokens=4000,
                 required_variables=["history", "input"],
                 description="General conversation template"
             )
@@ -52,7 +55,7 @@ class ChatAIService(BaseAIService):
                 
                 Provide insights and recommendations based on this data.
                 Focus on: {focus_areas}""",
-                max_tokens=3000,
+                max_tokens=4000,
                 required_variables=["system_data", "focus_areas"],
                 description="System analysis template"
             )
@@ -63,21 +66,29 @@ class ChatAIService(BaseAIService):
     @with_request_id("chat_response")
     async def generate_response(self, prompt: str, context: Optional[Dict[str, Any]] = None) -> str:
         """Generate a conversational response"""
-        history = self.memory.buffer
-        formatted_prompt = self.prompt_manager.format_prompt(
-            "general_chat",
-            history=history,
-            input=prompt
-        )
+        try:
+            history = self.memory.buffer
+            formatted_prompt = self.prompt_manager.format_prompt(
+                "general_chat",
+                history=history,
+                input=prompt
+            )
 
-        self.logger.log_event(
-            "generating_response",
-            prompt_length=len(prompt),
-            history_length=len(history)
-        )
+            self.logger.log_event(
+                "generating_response",
+                prompt_length=len(prompt),
+                history_length=len(history)
+            )
 
-        response = self.conversation.predict(input=formatted_prompt)
-        return response
+            response = self.conversation.predict(input=formatted_prompt)
+            return response
+        except ValueError as e:
+            if "exceeds maximum token limit" in str(e):
+                # Clear memory if token limit is exceeded
+                self.memory.clear()
+                # Retry with fresh memory
+                return await self.generate_response(prompt, context)
+            raise e
 
     @token_limit(max_tokens=4000)
     @log_operation("generate_structured_response")

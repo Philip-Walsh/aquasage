@@ -15,16 +15,16 @@ const formatTime = (date: Date) => {
 };
 
 const ErrorMessage = ({ message, onRetry }: { message: string; onRetry: () => void }) => (
-  <div className="flex flex-col items-center justify-center p-6 bg-red-50 rounded-lg border border-red-200 animate-fade-in">
-    <div className="text-red-600 mb-4">
+  <div className="flex flex-col items-center justify-center p-6 bg-red-900/50 rounded-lg border border-red-700 animate-fade-in">
+    <div className="text-red-400 mb-4">
       <svg className="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
       </svg>
     </div>
-    <p className="text-red-800 text-center mb-4">{message}</p>
+    <p className="text-red-200 text-center mb-4">{message}</p>
     <button
       onClick={onRetry}
-      className="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2"
+      className="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 focus:ring-offset-gray-900"
     >
       Try Again
     </button>
@@ -121,7 +121,7 @@ export const ChatInterface: React.FC = () => {
   };
 
   return (
-    <div className="flex flex-col h-[calc(100vh-12rem)] bg-gradient-to-b from-white to-gray-50 rounded-lg shadow-xl">
+    <div className="flex flex-col h-[calc(100vh-12rem)] bg-gray-900 rounded-lg shadow-xl border border-gray-700">
       {/* Messages */}
       <div className="flex-1 overflow-y-auto p-6 space-y-6">
         {messages.map((message, index) => (
@@ -136,8 +136,8 @@ export const ChatInterface: React.FC = () => {
                 message.role === 'user'
                   ? 'bg-emerald-600 text-white'
                   : message.role === 'system'
-                  ? 'bg-gray-100 text-gray-800'
-                  : 'bg-blue-50 text-gray-800'
+                  ? 'bg-gray-700 text-gray-200'
+                  : 'bg-gray-800 text-gray-200'
               }`}
             >
               <p className="text-sm whitespace-pre-wrap leading-relaxed">{message.content}</p>
@@ -153,7 +153,7 @@ export const ChatInterface: React.FC = () => {
       </div>
 
       {/* Input Form */}
-      <form onSubmit={handleSubmit} className="border-t border-gray-200 p-6 bg-white">
+      <form onSubmit={handleSubmit} className="p-4 border-t border-gray-700 bg-gray-800">
         <div className="flex space-x-4">
           <input
             ref={inputRef}
@@ -166,13 +166,13 @@ export const ChatInterface: React.FC = () => {
               }
             }}
             placeholder="Ask me anything about aquaponics..."
-            className="flex-1 rounded-xl border border-gray-700 px-4 py-3 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-gray-900 text-white transition-all duration-200"
+            className="flex-1 rounded-xl border border-gray-600 px-4 py-3 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-gray-700 text-white transition-all duration-200"
             disabled={messageState === 'sending'}
           />
           <button
             type="submit"
             disabled={!input.trim() || messageState === 'sending'}
-            className={`px-6 py-3 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-offset-2 transition-all duration-200 ${
+            className={`px-6 py-3 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-900 transition-all duration-200 ${
               messageState === 'error'
                 ? 'bg-red-500 hover:bg-red-600 focus:ring-red-500'
                 : 'bg-emerald-600 hover:bg-emerald-700 focus:ring-emerald-500'
@@ -192,8 +192,8 @@ export const ChatInterface: React.FC = () => {
           />
         )}
         {rateLimitStatus.remaining < 5 && (
-          <div className="mt-4 p-3 bg-yellow-50 border border-yellow-200 rounded-xl">
-            <p className="text-sm text-yellow-700">
+          <div className="mt-4 p-3 bg-yellow-900/50 border border-yellow-700 rounded-xl">
+            <p className="text-sm text-yellow-200">
               You have {rateLimitStatus.remaining} messages remaining in this time window
             </p>
           </div>

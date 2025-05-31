@@ -1,6 +1,114 @@
 # AquaSage Backend
 
-This is the backend for the AquaSage aquaponics assistant. It provides API endpoints, AI chat, and system analysis features.
+The backend service for AquaSage, built with FastAPI, Python, and Langchain.
+
+## Features
+
+- 🚀 FastAPI for high-performance API endpoints
+- 🤖 Langchain integration for AI-powered features
+- 🔒 JWT authentication
+- 📊 PostgreSQL database integration
+- 📝 OpenAPI documentation
+- 🔄 WebSocket support for real-time updates
+- 🧪 Comprehensive test coverage
+
+## Development
+
+### Prerequisites
+
+- Python 3.9+
+- PostgreSQL
+- OpenAI API key
+
+### Setup
+
+1. Create and activate a virtual environment:
+   ```bash
+   python -m venv venv
+   source venv/bin/activate  # Linux/Mac
+   # or
+   .\venv\Scripts\activate  # Windows
+   ```
+
+2. Install dependencies:
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+3. Set up environment variables:
+   ```bash
+   cp .env.example .env
+   # Edit .env with your configuration
+   ```
+
+4. Start the development server:
+   ```bash
+   uvicorn main:app --reload
+   ```
+
+5. Access the API documentation at http://localhost:8000/docs
+
+### Building for Production
+
+```bash
+docker build -t aquasage-backend .
+```
+
+### Running in Production
+
+```bash
+docker run -p 8000:8000 aquasage-backend
+```
+
+## Project Structure
+
+```
+backend/
+├── src/
+│   ├── api/           # API endpoints
+│   ├── core/          # Core functionality
+│   ├── db/            # Database models and migrations
+│   ├── services/      # Business logic
+│   └── utils/         # Utility functions
+├── tests/             # Test files
+├── alembic/           # Database migrations
+└── requirements.txt   # Dependencies
+```
+
+## Environment Variables
+
+Required environment variables:
+
+```env
+DATABASE_URL=postgresql://user:password@localhost:5432/aquasage
+OPENAI_API_KEY=your-api-key
+JWT_SECRET=your-secret-key
+```
+
+## API Documentation
+
+- Swagger UI: http://localhost:8000/docs
+- ReDoc: http://localhost:8000/redoc
+
+## Available Scripts
+
+- `uvicorn main:app --reload` - Start development server
+- `pytest` - Run tests
+- `alembic upgrade head` - Run database migrations
+- `black .` - Format code
+- `isort .` - Sort imports
+
+## Contributing
+
+1. Follow PEP 8 style guide
+2. Write tests for new features
+3. Update API documentation
+4. Use type hints
+5. Write meaningful commit messages
+
+## License
+
+This project is licensed under the MIT License.
 
 ## Poetry Environment Setup
 

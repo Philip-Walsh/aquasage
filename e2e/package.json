@@ -1,0 +1,20 @@
+{
+  "name": "aquasage-e2e",
+  "version": "1.0.0",
+  "description": "End-to-end tests for AquaSage",
+  "scripts": {
+    "cypress:open": "cypress open",
+    "cypress:run": "cypress run",
+    "test:local": "cypress run --env configFile=local",
+    "test:staging": "cypress run --env configFile=staging",
+    "test:prod": "cypress run --env configFile=production"
+  },
+  "dependencies": {
+    "@badeball/cypress-cucumber-preprocessor": "^15.1.4",
+    "@cypress/webpack-preprocessor": "^5.17.0",
+    "cypress": "^12.17.0",
+    "ts-loader": "^9.5.1",
+    "typescript": "^5.3.3",
+    "webpack": "^5.89.0"
+  }
+} 
