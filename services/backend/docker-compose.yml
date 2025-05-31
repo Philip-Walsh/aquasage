@@ -1,0 +1,60 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+      - ./logs:/app/logs
+    environment:
+      - DB_TYPE=postgres
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_NAME=aquasage
+      - DB_USER=aquasage
+      - DB_PASSWORD=aquasage_password
+      - ES_HOST=elasticsearch
+      - ES_PORT=9200
+    depends_on:
+      - postgres
+      - elasticsearch
+    networks:
+      - aquasage-network
+
+  postgres:
+    image: postgres:15-alpine
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_DB=aquasage
+      - POSTGRES_USER=aquasage
+      - POSTGRES_PASSWORD=aquasage_password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - aquasage-network
+
+  elasticsearch:
+    image: elasticsearch:8.11.1
+    ports:
+      - "9200:9200"
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - "ES_JAVA_OPTS=-Xms512m -Xmx512m"
+    volumes:
+      - elasticsearch_data:/usr/share/elasticsearch/data
+    networks:
+      - aquasage-network
+
+volumes:
+  postgres_data:
+  elasticsearch_data:
+
+networks:
+  aquasage-network:
+    driver: bridge 
