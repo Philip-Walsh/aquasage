@@ -10,11 +10,11 @@
     "test:prod": "cypress run --env configFile=production"
   },
   "dependencies": {
-    "@badeball/cypress-cucumber-preprocessor": "^15.1.4",
+    "@badeball/cypress-cucumber-preprocessor": "^24.0.1",
     "@cypress/webpack-preprocessor": "^5.17.0",
-    "cypress": "^12.17.0",
+    "cypress": "^15.10.0",
     "ts-loader": "^9.5.1",
     "typescript": "^5.3.3",
-    "webpack": "^5.89.0"
+    "webpack": "^5.105.2"
   }
 } 
